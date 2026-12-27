@@ -1,0 +1,318 @@
+:root {
+    --bg-page: #f4f7fb;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-soft: #e2e8f0;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-soft: #eef2ff;
+
+    /* High-contrast priority pills */
+    --high-bg: #fee2e2;
+    --high-text: #991b1b;
+    --med-bg: #fef3c7;
+    --med-text: #92400e;
+    --low-bg: #dcfce7;
+    --low-text: #166534;
+
+    --radius-card: 16px;
+    --radius-control: 10px;
+    --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, #eef2ff 0%, var(--bg-page) 45%, #f8fafc 100%);
+    color: var(--text-main);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: #ffffff;
+    padding: 2.25rem 1.25rem;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.25);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+}
+
+.app-header p {
+    margin: 0.4rem 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+}
+
+/* Main Container */
+.app-main {
+    max-width: 860px;
+    margin: -1.25rem auto 2.5rem;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+}
+
+.card h2 {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    color: var(--text-main);
+}
+
+/* Form Layout */
+.task-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 0.9rem;
+    align-items: end;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-field input,
+.form-field select {
+    height: 44px;
+    padding: 0 0.85rem;
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-control);
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Buttons */
+button {
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    height: 44px;
+    padding: 0 1.35rem;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+}
+
+/* Filters */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.filter-btn {
+    padding: 0.55rem 1.15rem;
+    border: 1.5px solid var(--border-soft);
+    background: var(--bg-card);
+    color: var(--text-muted);
+}
+
+.filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.filter-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Task List */
+.task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.task-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: #fafbff;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.task-item:hover {
+    border-color: #cbd5e1;
+    background: #ffffff;
+}
+
+.task-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.task-title {
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+/* Completed task line-through (works for static checked + live clicks) */
+.task-item input[type="checkbox"]:checked+.task-title {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.due-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* Priority Badges */
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.priority-high {
+    background: var(--high-bg);
+    color: var(--high-text);
+}
+
+.priority-medium {
+    background: var(--med-bg);
+    color: var(--med-text);
+}
+
+.priority-low {
+    background: var(--low-bg);
+    color: var(--low-text);
+}
+
+/* Action Buttons */
+.task-actions {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 0.42rem 0.8rem;
+    font-size: 0.84rem;
+    border: 1px solid var(--border-soft);
+    background: #ffffff;
+}
+
+.btn-edit {
+    color: var(--text-main);
+}
+
+.btn-edit:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-delete {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fff5f5;
+}
+
+.btn-delete:hover {
+    background: #fee2e2;
+}
+
+/* Footer */
+.app-footer {
+    text-align: center;
+    padding: 1.25rem 1rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+/* Responsive Breakpoints (Part 3) */
+@media (max-width: 768px) {
+    .task-form {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .task-item {
+        grid-template-columns: auto 1fr;
+        gap: 0.6rem 0.75rem;
+    }
+
+    .priority-badge,
+    .due-date {
+        justify-self: start;
+    }
+
+    .task-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}

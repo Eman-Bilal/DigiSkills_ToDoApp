@@ -5,30 +5,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Daily Tasks</title>
+    <link rel="stylesheet" href="index.css" />
 </head>
 
 <body>
-    <header>
+    <header class="app-header">
         <h1>My Daily Tasks</h1>
         <p>Organize and track your daily tasks.</p>
     </header>
 
-    <main>
+    <main class="app-main">
         <!-- Task Creation Form -->
-        <div id="add-task-container">
+        <div id="add-task-container" class="card">
             <h2>Add a New Task</h2>
-            <form id="task-form" action="#" method="post">
-                <div>
+            <form id="task-form" class="task-form" action="#" method="post">
+                <div class="form-field">
                     <label for="task-title">Task Title</label>
-                    <input type="text" id="task-title" name="taskTitle" placeholder="Enter task title" required />
+                    <input type="text" id="task-title" name="taskTitle" placeholder="e.g., Buy groceries" required />
                 </div>
 
-                <div>
+                <div class="form-field">
                     <label for="due-date">Due Date</label>
                     <input type="date" id="due-date" name="dueDate" />
                 </div>
 
-                <div>
+                <div class="form-field">
                     <label for="priority">Priority</label>
                     <select id="priority" name="priority">
                         <option value="low">Low</option>
@@ -37,70 +38,80 @@
                     </select>
                 </div>
 
-                <button type="submit" id="add-task-btn">Add Task</button>
+                <button type="submit" id="add-task-btn" class="btn-primary">Add Task</button>
             </form>
         </div>
 
         <!-- Filter Controls -->
-        <div id="filter-controls">
-            <button type="button" data-filter="all">All</button>
-            <button type="button" data-filter="active">Active</button>
-            <button type="button" data-filter="completed">Completed</button>
+        <div id="filter-controls" class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="active">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
         </div>
 
         <!-- Task List -->
-        <div id="task-list-container">
+        <div id="task-list-container" class="card">
             <h2>Tasks</h2>
-            <ul id="task-list">
-                <li>
+            <ul id="task-list" class="task-list">
+                <li class="task-item">
                     <input type="checkbox" id="task-1" />
-                    <label for="task-1">Review MERN lecture notes</label>
-                    <span>Priority: High</span>
-                    <span>Due: 2026-12-29</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+                    <label for="task-1" class="task-title">Review MERN lecture notes</label>
+                    <span class="priority-badge priority-high">High</span>
+                    <span class="due-date">Due: 2026-12-29</span>
+                    <div class="task-actions">
+                        <button type="button" class="btn-edit">Edit</button>
+                        <button type="button" class="btn-delete">Delete</button>
+                    </div>
                 </li>
 
-                <li>
+                <li class="task-item">
                     <input type="checkbox" id="task-2" checked />
-                    <label for="task-2">Initialize Git repository for Todo App</label>
-                    <span>Priority: Medium</span>
-                    <span>Due: 2026-12-28</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+                    <label for="task-2" class="task-title">Initialize Git repository for Todo App</label>
+                    <span class="priority-badge priority-medium">Medium</span>
+                    <span class="due-date">Due: 2026-12-28</span>
+                    <div class="task-actions">
+                        <button type="button" class="btn-edit">Edit</button>
+                        <button type="button" class="btn-delete">Delete</button>
+                    </div>
                 </li>
 
-                <li>
+                <li class="task-item">
                     <input type="checkbox" id="task-3" />
-                    <label for="task-3">Draft project README file</label>
-                    <span>Priority: Low</span>
-                    <span>Due: 2026-12-31</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+                    <label for="task-3" class="task-title">Draft project README file</label>
+                    <span class="priority-badge priority-low">Low</span>
+                    <span class="due-date">Due: 2026-12-31</span>
+                    <div class="task-actions">
+                        <button type="button" class="btn-edit">Edit</button>
+                        <button type="button" class="btn-delete">Delete</button>
+                    </div>
                 </li>
 
-                <li>
+                <li class="task-item">
                     <input type="checkbox" id="task-4" />
-                    <label for="task-4">Take mobile and desktop screenshots</label>
-                    <span>Priority: High</span>
-                    <span>Due: 2027-01-01</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+                    <label for="task-4" class="task-title">Take mobile and desktop screenshots</label>
+                    <span class="priority-badge priority-high">High</span>
+                    <span class="due-date">Due: 2027-01-01</span>
+                    <div class="task-actions">
+                        <button type="button" class="btn-edit">Edit</button>
+                        <button type="button" class="btn-delete">Delete</button>
+                    </div>
                 </li>
 
-                <li>
+                <li class="task-item">
                     <input type="checkbox" id="task-5" checked />
-                    <label for="task-5">Verify Word document formatting</label>
-                    <span>Priority: Medium</span>
-                    <span>Due: 2027-01-02</span>
-                    <button type="button">Edit</button>
-                    <button type="button">Delete</button>
+                    <label for="task-5" class="task-title">Verify Word document formatting</label>
+                    <span class="priority-badge priority-medium">Medium</span>
+                    <span class="due-date">Due: 2027-01-02</span>
+                    <div class="task-actions">
+                        <button type="button" class="btn-edit">Edit</button>
+                        <button type="button" class="btn-delete">Delete</button>
+                    </div>
                 </li>
             </ul>
         </div>
     </main>
 
-    <footer>
+    <footer class="app-footer">
         <p>My Daily Tasks &mdash; DigiSkills 3.0 Hands-on Exercise No. 1</p>
     </footer>
 </body>
