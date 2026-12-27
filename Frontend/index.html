@@ -5,113 +5,194 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Daily Tasks</title>
-    <link rel="stylesheet" href="index.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
-    <header class="app-header">
-        <h1>My Daily Tasks</h1>
-        <p>Organize and track your daily tasks.</p>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-slate-100 to-slate-50 text-slate-900 antialiased">
+    <header class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-9 px-4 text-center shadow-lg">
+        <h1 class="text-3xl font-bold tracking-tight">My Daily Tasks</h1>
+        <p class="mt-1 text-indigo-100">Organize and track your daily tasks.</p>
     </header>
 
-    <main class="app-main">
+    <main class="max-w-4xl mx-auto -mt-5 px-4 pb-12 space-y-5">
         <!-- Task Creation Form -->
-        <div id="add-task-container" class="card">
-            <h2>Add a New Task</h2>
-            <form id="task-form" class="task-form" action="#" method="post">
-                <div class="form-field">
-                    <label for="task-title">Task Title</label>
-                    <input type="text" id="task-title" name="taskTitle" placeholder="e.g., Buy groceries" required />
+        <div id="add-task-container" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-md">
+            <h2 class="text-lg font-semibold mb-4">Add a New Task</h2>
+            <form id="task-form" action="#" method="post"
+                class="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr_auto] gap-3.5 items-end">
+                <div class="flex flex-col gap-1.5">
+                    <label for="task-title" class="text-sm font-semibold text-slate-600">Task Title</label>
+                    <input type="text" id="task-title" name="taskTitle" placeholder="e.g., Buy groceries" required
+                        class="h-11 px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20" />
                 </div>
 
-                <div class="form-field">
-                    <label for="due-date">Due Date</label>
-                    <input type="date" id="due-date" name="dueDate" />
+                <div class="flex flex-col gap-1.5">
+                    <label for="due-date" class="text-sm font-semibold text-slate-600">Due Date</label>
+                    <input type="date" id="due-date" name="dueDate"
+                        class="h-11 px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20" />
                 </div>
 
-                <div class="form-field">
-                    <label for="priority">Priority</label>
-                    <select id="priority" name="priority">
+                <div class="flex flex-col gap-1.5">
+                    <label for="priority" class="text-sm font-semibold text-slate-600">Priority</label>
+                    <select id="priority" name="priority"
+                        class="h-11 px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20">
                         <option value="low">Low</option>
                         <option value="medium" selected>Medium</option>
                         <option value="high">High</option>
                     </select>
                 </div>
 
-                <button type="submit" id="add-task-btn" class="btn-primary">Add Task</button>
+                <button type="submit" id="add-task-btn"
+                    class="w-full md:w-auto h-11 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold shadow-sm transition cursor-pointer whitespace-nowrap">
+                    Add Task
+                </button>
             </form>
         </div>
 
         <!-- Filter Controls -->
-        <div id="filter-controls" class="filter-bar">
-            <button type="button" class="filter-btn active" data-filter="all">All</button>
-            <button type="button" class="filter-btn" data-filter="active">Active</button>
-            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+        <div id="filter-controls" class="flex flex-wrap gap-2.5">
+            <button type="button" data-filter="all"
+                class="px-4 py-2 rounded-xl border border-indigo-600 bg-indigo-50 text-indigo-700 font-semibold text-sm cursor-pointer">
+                All
+            </button>
+            <button type="button" data-filter="active"
+                class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-indigo-500 hover:text-indigo-600 font-semibold text-sm transition cursor-pointer">
+                Active
+            </button>
+            <button type="button" data-filter="completed"
+                class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-indigo-500 hover:text-indigo-600 font-semibold text-sm transition cursor-pointer">
+                Completed
+            </button>
         </div>
 
         <!-- Task List -->
-        <div id="task-list-container" class="card">
-            <h2>Tasks</h2>
-            <ul id="task-list" class="task-list">
-                <li class="task-item">
-                    <input type="checkbox" id="task-1" />
-                    <label for="task-1" class="task-title">Review MERN lecture notes</label>
-                    <span class="priority-badge priority-high">High</span>
-                    <span class="due-date">Due: 2026-12-29</span>
-                    <div class="task-actions">
-                        <button type="button" class="btn-edit">Edit</button>
-                        <button type="button" class="btn-delete">Delete</button>
+        <div id="task-list-container" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-md">
+            <h2 class="text-lg font-semibold mb-4">Tasks</h2>
+            <ul id="task-list" class="space-y-3">
+                <li
+                    class="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition">
+                    <input type="checkbox" id="task-1" class="peer w-5 h-5 accent-indigo-600 cursor-pointer" />
+                    <label for="task-1"
+                        class="font-medium text-slate-900 peer-checked:line-through peer-checked:text-slate-400 cursor-pointer">
+                        Review MERN lecture notes
+                    </label>
+                    <span
+                        class="justify-self-start sm:justify-self-auto px-3 py-1 rounded-full text-xs font-bold uppercase bg-red-100 text-red-800">
+                        High
+                    </span>
+                    <span class="text-sm text-slate-500 whitespace-nowrap">Due: 2026-12-29</span>
+                    <div class="col-span-2 sm:col-span-1 flex justify-end gap-2">
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-200 bg-white hover:border-indigo-500 hover:text-indigo-600 transition cursor-pointer">
+                            Edit
+                        </button>
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer">
+                            Delete
+                        </button>
                     </div>
                 </li>
 
-                <li class="task-item">
-                    <input type="checkbox" id="task-2" checked />
-                    <label for="task-2" class="task-title">Initialize Git repository for Todo App</label>
-                    <span class="priority-badge priority-medium">Medium</span>
-                    <span class="due-date">Due: 2026-12-28</span>
-                    <div class="task-actions">
-                        <button type="button" class="btn-edit">Edit</button>
-                        <button type="button" class="btn-delete">Delete</button>
+                <li
+                    class="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition">
+                    <input type="checkbox" id="task-2" checked class="peer w-5 h-5 accent-indigo-600 cursor-pointer" />
+                    <label for="task-2"
+                        class="font-medium text-slate-900 peer-checked:line-through peer-checked:text-slate-400 cursor-pointer">
+                        Initialize Git repository for Todo App
+                    </label>
+                    <span
+                        class="justify-self-start sm:justify-self-auto px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800">
+                        Medium
+                    </span>
+                    <span class="text-sm text-slate-500 whitespace-nowrap">Due: 2026-12-28</span>
+                    <div class="col-span-2 sm:col-span-1 flex justify-end gap-2">
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-200 bg-white hover:border-indigo-500 hover:text-indigo-600 transition cursor-pointer">
+                            Edit
+                        </button>
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer">
+                            Delete
+                        </button>
                     </div>
                 </li>
 
-                <li class="task-item">
-                    <input type="checkbox" id="task-3" />
-                    <label for="task-3" class="task-title">Draft project README file</label>
-                    <span class="priority-badge priority-low">Low</span>
-                    <span class="due-date">Due: 2026-12-31</span>
-                    <div class="task-actions">
-                        <button type="button" class="btn-edit">Edit</button>
-                        <button type="button" class="btn-delete">Delete</button>
+                <li
+                    class="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition">
+                    <input type="checkbox" id="task-3" class="peer w-5 h-5 accent-indigo-600 cursor-pointer" />
+                    <label for="task-3"
+                        class="font-medium text-slate-900 peer-checked:line-through peer-checked:text-slate-400 cursor-pointer">
+                        Draft project README file
+                    </label>
+                    <span
+                        class="justify-self-start sm:justify-self-auto px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-100 text-emerald-800">
+                        Low
+                    </span>
+                    <span class="text-sm text-slate-500 whitespace-nowrap">Due: 2026-12-31</span>
+                    <div class="col-span-2 sm:col-span-1 flex justify-end gap-2">
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-200 bg-white hover:border-indigo-500 hover:text-indigo-600 transition cursor-pointer">
+                            Edit
+                        </button>
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer">
+                            Delete
+                        </button>
                     </div>
                 </li>
 
-                <li class="task-item">
-                    <input type="checkbox" id="task-4" />
-                    <label for="task-4" class="task-title">Take mobile and desktop screenshots</label>
-                    <span class="priority-badge priority-high">High</span>
-                    <span class="due-date">Due: 2027-01-01</span>
-                    <div class="task-actions">
-                        <button type="button" class="btn-edit">Edit</button>
-                        <button type="button" class="btn-delete">Delete</button>
+                <li
+                    class="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition">
+                    <input type="checkbox" id="task-4" class="peer w-5 h-5 accent-indigo-600 cursor-pointer" />
+                    <label for="task-4"
+                        class="font-medium text-slate-900 peer-checked:line-through peer-checked:text-slate-400 cursor-pointer">
+                        Take mobile and desktop screenshots
+                    </label>
+                    <span
+                        class="justify-self-start sm:justify-self-auto px-3 py-1 rounded-full text-xs font-bold uppercase bg-red-100 text-red-800">
+                        High
+                    </span>
+                    <span class="text-sm text-slate-500 whitespace-nowrap">Due: 2027-01-01</span>
+                    <div class="col-span-2 sm:col-span-1 flex justify-end gap-2">
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-200 bg-white hover:border-indigo-500 hover:text-indigo-600 transition cursor-pointer">
+                            Edit
+                        </button>
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer">
+                            Delete
+                        </button>
                     </div>
                 </li>
 
-                <li class="task-item">
-                    <input type="checkbox" id="task-5" checked />
-                    <label for="task-5" class="task-title">Verify Word document formatting</label>
-                    <span class="priority-badge priority-medium">Medium</span>
-                    <span class="due-date">Due: 2027-01-02</span>
-                    <div class="task-actions">
-                        <button type="button" class="btn-edit">Edit</button>
-                        <button type="button" class="btn-delete">Delete</button>
+                <li
+                    class="grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto_auto_auto] items-center gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition">
+                    <input type="checkbox" id="task-5" checked class="peer w-5 h-5 accent-indigo-600 cursor-pointer" />
+                    <label for="task-5"
+                        class="font-medium text-slate-900 peer-checked:line-through peer-checked:text-slate-400 cursor-pointer">
+                        Verify Word document formatting
+                    </label>
+                    <span
+                        class="justify-self-start sm:justify-self-auto px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800">
+                        Medium
+                    </span>
+                    <span class="text-sm text-slate-500 whitespace-nowrap">Due: 2027-01-02</span>
+                    <div class="col-span-2 sm:col-span-1 flex justify-end gap-2">
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-slate-200 bg-white hover:border-indigo-500 hover:text-indigo-600 transition cursor-pointer">
+                            Edit
+                        </button>
+                        <button type="button"
+                            class="px-3 py-1.5 text-sm font-semibold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer">
+                            Delete
+                        </button>
                     </div>
                 </li>
             </ul>
         </div>
     </main>
 
-    <footer class="app-footer">
+    <footer class="text-center py-6 px-4 text-sm text-slate-500">
         <p>My Daily Tasks &mdash; DigiSkills 3.0 Hands-on Exercise No. 1</p>
     </footer>
 </body>
