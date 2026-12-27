@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Daily Tasks</title>
+</head>
+
+<body>
+    <header>
+        <h1>My Daily Tasks</h1>
+        <p>Organize and track your daily tasks.</p>
+    </header>
+
+    <main>
+        <!-- Task Creation Form -->
+        <div id="add-task-container">
+            <h2>Add a New Task</h2>
+            <form id="task-form" action="#" method="post">
+                <div>
+                    <label for="task-title">Task Title</label>
+                    <input type="text" id="task-title" name="taskTitle" placeholder="Enter task title" required />
+                </div>
+
+                <div>
+                    <label for="due-date">Due Date</label>
+                    <input type="date" id="due-date" name="dueDate" />
+                </div>
+
+                <div>
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="add-task-btn">Add Task</button>
+            </form>
+        </div>
+
+        <!-- Filter Controls -->
+        <div id="filter-controls">
+            <button type="button" data-filter="all">All</button>
+            <button type="button" data-filter="active">Active</button>
+            <button type="button" data-filter="completed">Completed</button>
+        </div>
+
+        <!-- Task List -->
+        <div id="task-list-container">
+            <h2>Tasks</h2>
+            <ul id="task-list">
+                <li>
+                    <input type="checkbox" id="task-1" />
+                    <label for="task-1">Review MERN lecture notes</label>
+                    <span>Priority: High</span>
+                    <span>Due: 2026-12-29</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+                <li>
+                    <input type="checkbox" id="task-2" checked />
+                    <label for="task-2">Initialize Git repository for Todo App</label>
+                    <span>Priority: Medium</span>
+                    <span>Due: 2026-12-28</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+                <li>
+                    <input type="checkbox" id="task-3" />
+                    <label for="task-3">Draft project README file</label>
+                    <span>Priority: Low</span>
+                    <span>Due: 2026-12-31</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+                <li>
+                    <input type="checkbox" id="task-4" />
+                    <label for="task-4">Take mobile and desktop screenshots</label>
+                    <span>Priority: High</span>
+                    <span>Due: 2027-01-01</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+
+                <li>
+                    <input type="checkbox" id="task-5" checked />
+                    <label for="task-5">Verify Word document formatting</label>
+                    <span>Priority: Medium</span>
+                    <span>Due: 2027-01-02</span>
+                    <button type="button">Edit</button>
+                    <button type="button">Delete</button>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>My Daily Tasks &mdash; DigiSkills 3.0 Hands-on Exercise No. 1</p>
+    </footer>
+</body>
+
+</html>
